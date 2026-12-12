@@ -7,7 +7,7 @@ Managed infrastructure for Pulsate projects.
 
 ## 管理しているもの
 
-`pulsate.dev` の Cloudflare リソースを Terraform で管理しています．
+`pulsate.dev` の Cloudflare リソースを OpenTofu で管理しています．
 
 - DNS レコード
 - Email Routing (`@pulsate.dev` の転送ルール)
@@ -17,11 +17,11 @@ website，caramel，blog の Worker は各リポジトリから wrangler でデ�
 
 ## 変更の流れ
 
-**`main` へのマージはそのまま本番への適用です．** Cloudflare のダッシュボードから直接変更すると Terraform と食い違うので，必ずこのリポジトリを経由してください．
+**`main` へのマージはそのまま本番への適用です．** Cloudflare のダッシュボードから直接変更すると OpenTofu と食い違うので，必ずこのリポジトリを経由してください．
 
 1. ブランチを切って `terraform/` を変更し，pull request を作成します．
-2. CI が `terraform plan` を実行します．ログで意図しない変更・削除がないことを確認します．
-3. レビュー後に `main` へマージすると，CD が `terraform apply` を実行します．
+2. CI が `tofu plan` を実行します．ログで意図しない変更・削除がないことを確認します．
+3. レビュー後に `main` へマージすると，CD が `tofu apply` を実行します．
 
 ## ガイド
 

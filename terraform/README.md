@@ -1,6 +1,8 @@
 # terraform
 
-`pulsate.dev` の Cloudflare リソースを Terraform で管理します．
+`pulsate.dev` の Cloudflare リソースを OpenTofu で管理します．
+
+OpenTofu を使っています．2026 年 12 月の HashiCorp CI システムへの不正アクセス (HCSEC-2026-64) で，リリース署名用の認証情報が露出したため，Terraform から移行しました．ディレクトリ名・CI の job 名・Environment 名は `terraform` のままです．
 
 State は Cloudflare R2 のバケット `pulsate-terraform-state` に置いています (key: `infra/terraform.tfstate`)．ロックは S3 backend の `use_lockfile` を使います．
 
@@ -40,8 +42,8 @@ website，caramel，blog の Worker は各リポジトリの `wrangler.jsonc` �
 
 GitHub Actions で自動適用されます．
 
-- **CI** (pull request): `terraform fmt -check`，`tflint`，`terraform validate`，`terraform plan`
-- **CD** (`main` への push): `terraform plan`，`terraform apply`
+- **CI** (pull request): `tofu fmt -check`，`tflint`，`tofu validate`，`tofu plan`
+- **CD** (`main` への push): `tofu plan`，`tofu apply`
 
 CI は読み取り専用のトークンだけを持ち，`-lock=false` で plan します．書き込み用のトークンは `main` からしか使えない Environment `terraform` にだけ置いています．
 
@@ -76,7 +78,7 @@ State バケットは Terraform 自身では管理しません (自分の state 
 
 ## 手元での plan (メンテナ向け)
 
-**`terraform apply` は CD だけが実行します．手元からは実行しないでください．** 手元で使うのは読み取り専用のトークン (Cloudflare は Read 権限，R2 は Object Read only) だけで，これらでは apply は失敗します．書き込み用のトークンは Environment `terraform` 以外に置かないでください．
+**`tofu apply` は CD だけが実行します．手元からは実行しないでください．** 手元で使うのは読み取り専用のトークン (Cloudflare は Read 権限，R2 は Object Read only) だけで，これらでは apply は失敗します．書き込み用のトークンは Environment `terraform` 以外に置かないでください．
 
 通常の変更は pull request の CI で plan を確認すれば十分です．CI を待たずに plan を見たい場合だけ，`mise.local.toml` に読み取り専用の認証情報を書いて実行します (このファイルは Git 管理外です)．
 
@@ -94,9 +96,9 @@ S3 backend は認証情報を `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` か�
 
 ```fish
 cd terraform
-terraform init
-terraform fmt -check -recursive
+tofu init
+tofu fmt -check -recursive
 tflint
-terraform validate
-terraform plan -lock=false
+tofu validate
+tofu plan -lock=false
 ```

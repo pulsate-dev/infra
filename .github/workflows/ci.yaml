@@ -27,20 +27,20 @@ jobs:
       - name: Setup Development Environment
         uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
 
-      - name: Terraform Format
-        run: terraform fmt -check -recursive
+      - name: OpenTofu Format
+        run: tofu fmt -check -recursive
 
-      - name: Terraform Lint
+      - name: OpenTofu Lint
         run: tflint
 
-      - name: Terraform Init
-        run: terraform init
+      - name: OpenTofu Init
+        run: tofu init
 
-      - name: Terraform Validate
-        run: terraform validate
+      - name: OpenTofu Validate
+        run: tofu validate
 
       # Why -lock=false: taking the lock writes a lock file to R2, which the
       # read-only state token cannot do. A plan never writes state, so racing
       # with CD only risks a stale plan, not a corrupted state.
-      - name: Terraform Plan
-        run: terraform plan -input=false -lock=false
+      - name: OpenTofu Plan
+        run: tofu plan -input=false -lock=false
