@@ -1,4 +1,4 @@
 [tools]
 lefthook = "2.3.3"
-opentofu = "1.13.11"
+opentofu = "1.13.12"
 tflint = "0.66.0"
